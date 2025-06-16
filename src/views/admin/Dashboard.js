@@ -1,121 +1,83 @@
-import React, { useState, useEffect } from "react";
+import React from "react";
 
-// components
+// Components
+import SystemStatusHeader from "components/SystemStatusHeader.js";
+import QuickActionsPanel from "components/QuickActionsPanel.js";
 import CardLineChart from "components/Cards/CardLineChart.js";
-import CardBarChart from "components/Cards/CardBarChart.js";
 import CardPageVisits from "components/Cards/CardPageVisits.js";
 import CardSocialTraffic from "components/Cards/CardSocialTraffic.js";
-
-// Trading specific components
 import CardAgentStatus from "components/Cards/CardAgentStatus.js";
-import CardTradingLogs from "components/Cards/CardTradingLogs.js";
 import CardTradingMetrics from "components/Cards/CardTradingMetrics.js";
+import CardCorrelationWidget from "components/CardCorrelationWidget.js";
 import CardTradingControls from "components/Cards/CardTradingControls.js";
+import CardTradingLogs from "components/Cards/CardTradingLogs.js";
+import CardPnLChart from "components/CardPnLChart.js";
 
 export default function Dashboard() {
-  const [agentStatus, setAgentStatus] = useState([]); // Inizializza come array vuoto
-  const [logs, setLogs] = useState([]);
-  const [metrics, setMetrics] = useState({});
-  const [isConnected, setIsConnected] = useState(false);
+  const [agentStatus, setAgentStatus] = React.useState([
+    { id: "1", name: "Agent Alpha", status: "active" },
+    { id: "2", name: "Agent Beta", status: "stopped" },
+  ]);
 
-  // API calls to backend
-  useEffect(() => {
-    fetchAgentStatus();
-    fetchLogs();
-    setupWebSocket();
-  }, []);
-
-  const fetchAgentStatus = async () => {
-    try {
-      const response = await fetch('http://localhost:8000/agents/status');
-      const data = await response.json();
-      
-      // Assicurati che data sia sempre un array
-      if (Array.isArray(data)) {
-        setAgentStatus(data);
-      } else if (data && typeof data === 'object') {
-        // Se è un oggetto, convertilo in array
-        setAgentStatus([data]);
-      } else {
-        // Se non ci sono dati, usa array vuoto
-        setAgentStatus([]);
-      }
-    } catch (error) {
-      console.error('Error fetching agent status:', error);
-      setAgentStatus([]); // In caso di errore, usa array vuoto
-    }
-  };
-
-  const fetchLogs = async () => {
-    try {
-      const response = await fetch('http://localhost:8000/logs/latest');
-      const data = await response.json();
-      
-      // Assicurati che data sia sempre un array
-      if (Array.isArray(data)) {
-        setLogs(data);
-      } else {
-        setLogs([]);
-      }
-    } catch (error) {
-      console.error('Error fetching logs:', error);
-      setLogs([]);
-    }
-  };
-
-  const setupWebSocket = () => {
-    try {
-      const ws = new WebSocket('ws://localhost:8000/ws');
-      
-      ws.onopen = () => {
-        setIsConnected(true);
-        console.log('WebSocket connected');
-      };
-      
-      ws.onmessage = (event) => {
-        try {
-          const newLog = JSON.parse(event.data);
-          setLogs(prev => [newLog, ...prev.slice(0, 99)]); // Keep last 100 logs
-        } catch (error) {
-          console.error('Error parsing WebSocket message:', error);
-        }
-      };
-      
-      ws.onclose = () => {
-        setIsConnected(false);
-        console.log('WebSocket disconnected');
-      };
-      
-      ws.onerror = (error) => {
-        console.error('WebSocket error:', error);
-        setIsConnected(false);
-      };
-    } catch (error) {
-      console.error('Error setting up WebSocket:', error);
-    }
+  const metrics = {
+    totalTrades: 1247,
+    profitLoss: 12500.75,
+    winRate: 68.5,
+    dailyVolume: 2450000
   };
 
   return (
     <>
-      <div className="flex flex-wrap">
-        <div className="w-full xl:w-8/12 mb-12 xl:mb-0 px-4">
+      {/* HEADER: STATUS SISTEMA */}
+      <SystemStatusHeader />
+
+      {/* QUICK ACTIONS PANEL */}
+      <QuickActionsPanel />
+
+      {/* SEZIONE 1: METRICHE PRINCIPALI */}
+      <div className="flex flex-wrap mb-6">
+        <div className="w-full xl:w-8/12 px-4">
           <CardTradingMetrics metrics={metrics} />
+        </div>
+        <div className="w-full xl:w-4/12 px-4">
+          <CardPnLChart />
+        </div>
+      </div>
+
+      {/* SEZIONE 2: OPERATIVITÀ */}
+      <div className="flex flex-wrap mb-6">
+        <div className="w-full xl:w-8/12 px-4">
+          <CardAgentStatus agents={agentStatus} />
         </div>
         <div className="w-full xl:w-4/12 px-4">
           <CardTradingControls />
         </div>
       </div>
-      <div className="flex flex-wrap mt-4">
-        <div className="w-full xl:w-8/12 mb-12 xl:mb-0 px-4">
-          <CardAgentStatus agents={agentStatus} />
+
+      {/* SEZIONE 3: ANALYTICS */}
+      <div className="flex flex-wrap mb-6">
+        <div className="w-full xl:w-8/12 px-4">
+          <CardLineChart />
         </div>
         <div className="w-full xl:w-4/12 px-4">
-          <CardTradingLogs logs={logs} isConnected={isConnected} />
+          <CardCorrelationWidget />
         </div>
       </div>
-      <div className="flex flex-wrap mt-4">
-        <div className="w-full mb-12 xl:mb-0 px-4">
-          <CardLineChart title="Performance Chart" />
+
+      {/* SEZIONE 4: LOGS E DETTAGLI */}
+      <div className="flex flex-wrap mb-6">
+        <div className="w-full xl:w-6/12 px-4">
+          <CardTradingLogs />
+        </div>
+        <div className="w-full xl:w-6/12 px-4">
+          <CardPageVisits />
+        </div>
+      </div>
+
+      {/* SEZIONE 5: ANALYTICS AVANZATE */}
+      <div className="flex flex-wrap">
+        <div className="w-full px-4">
+          <CardSocialTraffic />
         </div>
       </div>
     </>

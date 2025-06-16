@@ -2,37 +2,41 @@ import React from "react";
 import PropTypes from "prop-types";
 
 export default function CardAgentStatus({ agents = [] }) {
-  const getStatusColor = (status) => {
-    switch (status?.toLowerCase()) {
-      case "active":
-      case "running":
-        return "text-emerald-500";
-      case "inactive":
-      case "stopped":
-        return "text-red-500";
-      case "paused":
-        return "text-yellow-500";
-      case "error":
-        return "text-red-600";
-      default:
-        return "text-blueGray-400";
-    }
-  };
-
   const getStatusBadge = (status) => {
     switch (status?.toLowerCase()) {
-      case "active":
-      case "running":
-        return "bg-emerald-100 text-emerald-800";
-      case "inactive":
-      case "stopped":
-        return "bg-red-100 text-red-800";
-      case "paused":
-        return "bg-yellow-100 text-yellow-800";
-      case "error":
-        return "bg-red-100 text-red-800";
+      case 'active':
+      case 'running':
+        return (
+          <span className="bg-green-100 text-green-800 text-xs font-medium px-2.5 py-0.5 rounded-full">
+            Active
+          </span>
+        );
+      case 'stopped':
+      case 'inactive':
+        return (
+          <span className="bg-red-100 text-red-800 text-xs font-medium px-2.5 py-0.5 rounded-full">
+            Stopped
+          </span>
+        );
+      case 'pending':
+      case 'starting':
+        return (
+          <span className="bg-yellow-100 text-yellow-800 text-xs font-medium px-2.5 py-0.5 rounded-full">
+            Pending
+          </span>
+        );
+      case 'error':
+        return (
+          <span className="bg-red-100 text-red-800 text-xs font-medium px-2.5 py-0.5 rounded-full">
+            Error
+          </span>
+        );
       default:
-        return "bg-blueGray-100 text-blueGray-800";
+        return (
+          <span className="bg-gray-100 text-gray-800 text-xs font-medium px-2.5 py-0.5 rounded-full">
+            Unknown
+          </span>
+        );
     }
   };
 
@@ -47,9 +51,8 @@ export default function CardAgentStatus({ agents = [] }) {
               </h3>
             </div>
             <div className="relative w-full px-4 max-w-full flex-grow flex-1 text-right">
-              <span className={`text-xs font-semibold inline-block py-1 px-2 rounded-full uppercase last:mr-0 mr-1 ${
-                agents.length > 0 ? "bg-emerald-100 text-emerald-800" : "bg-red-100 text-red-800"
-              }`}>
+              <span className={`text-xs font-semibold inline-block py-1 px-2 rounded-full uppercase last:mr-0 mr-1 ${agents.length > 0 ? "bg-emerald-100 text-emerald-800" : "bg-red-100 text-red-800"
+                }`}>
                 {agents.length} Agents
               </span>
             </div>
@@ -107,9 +110,8 @@ export default function CardAgentStatus({ agents = [] }) {
                       </div>
                     </td>
                     <td className="border-t-0 px-6 align-middle border-l-0 border-r-0 text-xs whitespace-nowrap p-4">
-                      <div className={`flex items-center ${
-                        (agent.pnl || 0) >= 0 ? "text-emerald-500" : "text-red-500"
-                      }`}>
+                      <div className={`flex items-center ${(agent.pnl || 0) >= 0 ? "text-emerald-500" : "text-red-500"
+                        }`}>
                         <span className="mr-2">
                           {(agent.pnl || 0) >= 0 ? (
                             <i className="fas fa-arrow-up"></i>
@@ -143,11 +145,9 @@ CardAgentStatus.defaultProps = {
 CardAgentStatus.propTypes = {
   agents: PropTypes.arrayOf(
     PropTypes.shape({
-      name: PropTypes.string,
-      status: PropTypes.string,
-      trades_count: PropTypes.number,
-      pnl: PropTypes.number,
-      last_activity: PropTypes.string,
+      id: PropTypes.string.isRequired,
+      name: PropTypes.string.isRequired,
+      status: PropTypes.string.isRequired,
     })
   ),
 };

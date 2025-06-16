@@ -1,0 +1,73 @@
+import React from "react";
+
+// Components
+import CardLineChart from "components/Cards/CardLineChart.js";
+import CardPageVisits from "components/Cards/CardPageVisits.js";
+import CardSocialTraffic from "components/Cards/CardSocialTraffic.js";
+import CardAgentStatus from "components/Cards/CardAgentStatus.js";
+import CardTradingMetrics from "components/Cards/CardTradingMetrics.js";
+import CardCorrelationHeatmap from "components/CardCorrelationHeatmap.js";
+import CardTradingControls from "components/Cards/CardTradingControls.js";
+import CardTradingLogs from "components/Cards/CardTradingLogs.js";
+import CardPnLChart from "components/CardPnLChart.js";
+
+export default function Dashboard() {
+  const [agentStatus, setAgentStatus] = React.useState([
+    { id: "1", name: "Agent Alpha", status: "active" },
+    { id: "2", name: "Agent Beta", status: "stopped" },
+  ]);
+
+  // Una sola dichiarazione di metrics
+  const metrics = {
+    totalTrades: 1247,
+    profitLoss: 12500.75,
+    winRate: 68.5,
+    dailyVolume: 2450000
+  };
+
+  return (
+    <>
+      <div className="flex flex-wrap">
+        <div className="w-full xl:w-8/12 mb-12 xl:mb-0 px-4">
+          <CardLineChart />
+        </div>
+        <div className="w-full xl:w-4/12 px-4">
+          <CardTradingMetrics metrics={metrics} />
+        </div>
+      </div>
+      
+      <div className="flex flex-wrap mt-4">
+        <div className="w-full xl:w-8/12 mb-12 xl:mb-0 px-4">
+          <CardAgentStatus agents={agentStatus} />
+        </div>
+        <div className="w-full xl:w-4/12 px-4">
+          <CardTradingControls />
+        </div>
+      </div>
+
+      <div className="flex flex-wrap mt-4">
+        <div className="w-full xl:w-6/12 mb-12 xl:mb-0 px-4">
+          <CardTradingLogs />
+        </div>
+        <div className="w-full xl:w-6/12 px-4">
+          <CardPnLChart />
+        </div>
+      </div>
+
+      <div className="flex flex-wrap mt-4">
+        <div className="w-full px-4">
+          <CardCorrelationHeatmap />
+        </div>
+      </div>
+
+      <div className="flex flex-wrap mt-4">
+        <div className="w-full xl:w-4/12 px-4">
+          <CardPageVisits />
+        </div>
+        <div className="w-full xl:w-8/12 px-4">
+          <CardSocialTraffic />
+        </div>
+      </div>
+    </>
+  );
+}

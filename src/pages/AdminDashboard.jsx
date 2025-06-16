@@ -4,6 +4,8 @@ import CardTradingLogs from '../components/CardTradingLogs';
 import CardTradingMetrics from '../components/CardTradingMetrics';
 import CardTradingControls from '../components/CardTradingControls';
 import CardMarketData from '../components/CardMarketData'; // Nuovo componente
+import CardCorrelationHeatmap from '../components/CardCorrelationHeatmap';
+import CardPnLChart from '../components/CardPnLChart';
 
 const AdminDashboard = () => {
     return (
@@ -49,6 +51,12 @@ const AdminDashboard = () => {
                     <div className="xl:col-span-3">
                         <CardTradingMetrics />
                     </div>
+                </div>
+
+                {/* Aggiungi questa nuova sezione */}
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
+                    <CardCorrelationHeatmap />
+                    <CardPnLChart />
                 </div>
             </div>
         </div>
